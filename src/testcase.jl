@@ -64,7 +64,7 @@ end
 Force a number of choices to occur, taking from the existing prefix first.
 If the prefix is exhausted, draw from `[zero(n), n]` instead.
 """
-function choice!(tc::TestCase, n::UInt)
+function choice!(tc::TestCase, n::UInt64)
     if length(tc.attempt.choices) < length(tc.prefix)
         preordained = tc.prefix[length(tc.attempt.choices)+1]
         if preordained > n
@@ -74,13 +74,16 @@ function choice!(tc::TestCase, n::UInt)
         end
     else
         result = rand(tc.rng, zero(n):n)
-        forced_choice!(tc, UInt(result))
+        forced_choice!(tc, result)
     end
 end
 
+# Choices are 64-bit on every platform, but a `UInt` count is 32-bit on 32-bit Julia.
+choice!(tc::TestCase, n::Unsigned) = choice!(tc, UInt64(n))
+
 function choice!(tc::TestCase, n::Int)
     n >= 0 || throw(ArgumentError("Can't make a negative number of choices!"))
-    choice!(tc, n % UInt) % Int
+    choice!(tc, n % UInt64) % Int
 end
 
 function choice!(tc::TestCase, values::AbstractVector)

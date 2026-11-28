@@ -506,14 +506,13 @@ function Base.show(io::IO, ::MIME"text/plain", bi::BitIntegers)
 end
 
 function produce!(tc::TestCase, i::Integers{T}) where T
-    offset = choice!(tc, i.range % UInt) % T
+    offset = choice!(tc, i.range % UInt64) % T
     return (i.minimum + offset) % T
 end
 
 function produce!(tc::TestCase, i::Integers{T}) where T <: Union{Int128, UInt128}
-    # FIXME: this assumes a 64-bit architecture!
-    upperbound = (i.range >> 64) % UInt
-    lowerbound = i.range % UInt
+    upperbound = (i.range >> 64) % UInt64
+    lowerbound = i.range % UInt64
     upper = choice!(tc, upperbound) % T
     lower = choice!(tc, lowerbound) % T
     offset = (upper << 64) | lower
@@ -1441,9 +1440,9 @@ function produce!(tc::TestCase, d::Dicts{K,V}) where {K,V}
 
     while true
         if length(dict) < d.min_size
-            forced_choice!(tc, UInt(1))
+            forced_choice!(tc, UInt64(1))
         elseif (length(dict)+1) >= d.max_size
-            forced_choice!(tc, UInt(0))
+            forced_choice!(tc, UInt64(0))
             break
         elseif !weighted!(tc, 0.9)
             break
