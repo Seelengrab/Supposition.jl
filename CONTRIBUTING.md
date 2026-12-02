@@ -7,6 +7,8 @@ First and foremost, thank you for wanting to contribute to Supposition.jl!
 This repository has a human-authorship policy, which is non-negotiable. No AI-assisted or authored
 PRs will be viewed; such PRs will be closed with or without comment.
 
+Please disclose non-human authored issues, bug reports & discussion topics.
+
 ## Contributing bug/doc/UX fixes
 
 The general philosophy surrounding contributions is "reply quickly, fix correctly".
